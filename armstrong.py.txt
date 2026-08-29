@@ -1,0 +1,32 @@
+number = int(input("Enter a non-negative integer: "))
+
+if number < 0:
+    print("Please enter a non-negative integer.")
+else:
+    original_number = number
+
+    # Count the number of digits using a loop
+    digit_count = 0
+    temporary_number = number
+
+    if temporary_number == 0:
+        digit_count = 1
+    else:
+        while temporary_number > 0:
+            digit_count += 1
+            temporary_number //= 10
+
+    # Add each digit raised to the number of digits
+    armstrong_sum = 0
+    temporary_number = number
+
+    while temporary_number > 0:
+        digit = temporary_number % 10
+        armstrong_sum += digit ** digit_count
+        temporary_number //= 10
+
+    # Check the result using a conditional statement
+    if armstrong_sum == original_number:
+        print(f"{original_number} is an Armstrong number.")
+    else:
+        print(f"{original_number} is not an Armstrong number.")
